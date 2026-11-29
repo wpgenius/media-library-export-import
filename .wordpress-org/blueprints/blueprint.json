@@ -16,6 +16,12 @@
 	"login": true,
 	"steps": [
 		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Media Library Export Import demo"
+			}
+		},
+		{
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
@@ -23,12 +29,6 @@
 			},
 			"options": {
 				"activate": true
-			}
-		},
-		{
-			"step": "setSiteOptions",
-			"options": {
-				"blogname": "Media Library Export Import demo"
 			}
 		},
 		{

@@ -1,6 +1,6 @@
 # Media Library Export Import
 
-[![Try it in your browser](https://img.shields.io/badge/WordPress_Playground-Try_it_in_your_browser-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/media-library-export-import/main/.wordpress-org/blueprints/blueprint.json)
+[![Latest release](https://img.shields.io/github/v/release/wpgenius/media-library-export-import)](https://github.com/wpgenius/media-library-export-import/releases/latest) [![CI](https://github.com/wpgenius/media-library-export-import/actions/workflows/ci.yml/badge.svg)](https://github.com/wpgenius/media-library-export-import/actions/workflows/ci.yml) [![Release](https://github.com/wpgenius/media-library-export-import/actions/workflows/release.yml/badge.svg)](https://github.com/wpgenius/media-library-export-import/actions/workflows/release.yml) [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE) [![Try it in your browser](https://img.shields.io/badge/WordPress_Playground-Try_it_in_your_browser-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/media-library-export-import/main/.wordpress-org/blueprints/blueprint.json)
 
 WordPress plugin that exports a media library to a CSV file and imports it into another site, or transfers media between subsites of a multisite network.
 
@@ -46,7 +46,9 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
 ```
 
 - **`main` is protected.** Changes go through pull requests, merged with squash. Every PR closes an issue (the *Linked issue* check), and CI must pass.
-- **Releases are automatic.** On each merge to `main`, the [Release workflow](.github/workflows/release.yml) builds the plugin zip (everything [`.distignore`](.distignore) doesn't exclude) and releases only if it differs from the last release, so docs, CI and config changes don't release. It bumps the version (patch by default; label the PR `release:minor` or `release:major` for more), writes the version and the changelog (one line per closed issue) into the plugin header and `readme.txt`, tags it and publishes a GitHub release with the zip. Don't edit the version or changelog by hand.
+- **Releases are automatic.** On each merge to `main`, the [Release workflow](.github/workflows/release.yml) builds the plugin zip (everything [`.distignore`](.distignore) doesn't exclude) and releases only if it differs from the last release, so docs, CI and config changes don't release. It bumps the version (patch by default; label the PR `release:minor` or `release:major` for more), writes the version and the changelog into the plugin header and `readme.txt`, tags it and publishes a GitHub release with the zip. Don't edit the version or changelog by hand.
+- **The changelog** gets an entry like `= 1.0.3 - 2026-11-29 =` with one line per closed issue, using the issue title, prefixed by the issue's type label: `security` → Security, `enhancement` → Enhancement, `bug` or `fix` → Fix, `maintenance` → Maintenance. Write titles for users, without the prefix. Label dev-only issues `changelog:skip` to hide their line (a zip change still releases), and label a PR `release:skip` to merge without releasing (it ships with the next release).
+- **Several merges in a row deploy once:** an automatic deploy waits `DEPLOY_DELAY_MINUTES` (default 15) and deploys only the newest release.
 - **Deploys** to the WordPress.org plugin SVN run after each release, only while the repo variable `DEPLOY_ENABLED` is `true` (off by default). See the header of [deploy.yml](.github/workflows/deploy.yml) for the variables and secrets.
 
 ## License
