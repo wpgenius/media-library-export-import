@@ -87,17 +87,17 @@ Export and import need the `manage_options` and `upload_files` capabilities (adm
 
 == Changelog ==
 
-= 1.0.2 =
+= 1.0.2 - 2026-11-27 =
 
-* Credit Makarand Mane as the plugin author (#33)
+* Maintenance: Credit Makarand Mane as the plugin author
 
-= 1.0.1 =
+= 1.0.1 - 2026-11-26 =
 
-* Plugin description matches the readme summary (#22)
-* Sanitize the "Download missing files" import option (#23)
-* Readme explains when the plugin connects to other servers (#24)
+* Security: Sanitize the "Download missing files" import option
+* Maintenance: Plugin description matches the readme summary
+* Maintenance: Readme explains when the plugin connects to other servers
 
-= 1.0.0 =
+= 1.0.0 - 2026-11-15 =
 
 * Initial release.
 

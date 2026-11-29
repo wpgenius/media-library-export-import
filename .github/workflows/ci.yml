@@ -2,8 +2,9 @@ name: CI
 
 # Checks every pull request (and pushes to main): PHPStan static analysis,
 # PHP syntax on each supported PHP version, WordPress Coding Standards,
-# JS/CSS lint, and the official WordPress Plugin Check on the plugin as it
-# ships (the release zip).
+# JS/CSS lint, the official WordPress Plugin Check on the plugin as it
+# ships (the release zip), and the strict pre-submission checks
+# (bin/presubmit/run.sh --strict).
 #
 # The last job, "CI", passes only when every other job passed. It is the one
 # check the "Protect main" ruleset requires (bin/setup-github.sh), so jobs can
@@ -117,11 +118,30 @@ jobs:
           build-dir: ${{ steps.package.outputs.dir }}
           slug: ${{ steps.package.outputs.slug }}
 
+  presubmit:
+    name: Pre-submission checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # bin/presubmit/run.sh in WordPress Playground: Plugin Check with the
+      # experimental checks, then a WP_DEBUG run on the lowest and newest PHP.
+      # --strict fails the job on any warning, notice or leftover.
+      - name: Pre-submission checks (strict)
+        run: bin/presubmit/run.sh --strict
+
   ci:
     name: CI
     # Runs even when a job above failed, so the required check always reports.
     if: always()
-    needs: [php-lint, phpcs, phpstan, js-css-lint, plugin-check]
+    needs: [php-lint, phpcs, phpstan, js-css-lint, plugin-check, presubmit]
     runs-on: ubuntu-latest
     steps:
       - name: All jobs passed
