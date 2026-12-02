@@ -130,6 +130,13 @@ for sha in $(git rev-list --reverse --no-merges "$last"..HEAD); do
 			echo "  skip   ${sha:0:7} $subject (no deployable files)"
 			continue
 		fi
+		# A .distignore edit counts only when it changes the package itself
+		# (a file now ships, or no longer does); otherwise it would release, or
+		# override release:skip, for nothing.
+		if [ -z "$(package_diff "$sha^" "$sha")" ]; then
+			echo "  skip   ${sha:0:7} $subject (.distignore only, package unchanged)"
+			continue
+		fi
 		distignore_only=1
 	fi
 
